@@ -1687,6 +1687,7 @@ export async function onRequest(context) {
     if (path === 'login' && method === 'GET') return login(req, env);
     if (path === 'callback' && method === 'GET') return callback(req, env);
     if (path === 'logout' && method === 'POST') {
+      if (badOrigin(req, env)) return fail(403, 'Forms must be sent from the Lab page.');
       const res = json({ ok: true }, 200, { 'Set-Cookie': setCookie('pwlab', '', 0) });
       res.headers.append('Set-Cookie', hintCookie(false));
       return res;
@@ -1739,6 +1740,7 @@ export async function onRequest(context) {
     }
     return fail(404, 'Not found');
   } catch (err) {
-    return fail(500, 'Something went wrong on our side.', { detail: String(err?.message || err).slice(0, 200) });
+    // The error's own text (it can quote SQL) only goes to admin callers: the bot, the scoring run, the dashboard.
+    return fail(500, 'Something went wrong on our side.', isAdmin(req, env) ? { detail: String(err?.message || err).slice(0, 200) } : {});
   }
 }

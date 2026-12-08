@@ -1,0 +1,7 @@
+# Cloudflare Pages response headers for the static site (pages.yml copies this into the Cloudflare deploy only).
+# Nothing embeds the site, so no other page may frame it (clickjacking on the Lab and mods buttons).
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

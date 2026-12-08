@@ -104,7 +104,8 @@ jobs:
           grep -rlZ --include='*.html' --include='*.xml' --include='*.json' 'https://4lwayz.github.io/portwatch-vi/' _cloudflare \
             | xargs -0 -r sed -i 's#https://4lwayz\.github\.io/portwatch-vi/#https://portwatch-vi.xyz/#g'
           echo "Old address left in the mirror: $(grep -rl 'https://4lwayz.github.io/portwatch-vi/' _cloudflare | wc -l) files"
-          npx --yes wrangler@4 pages deploy _cloudflare --project-name=portwatch-vi --branch=main --commit-dirty=true
+          cp _headers _cloudflare/   # Cloudflare's security headers file; GitHub Pages ignores it, so it's only copied here
+          npx --yes wrangler@4.172.0 pages deploy _cloudflare --project-name=portwatch-vi --branch=main --commit-dirty=true
 
       # Tells Bing, Yandex and other IndexNow engines which URLs are new or changed. Never fails the deploy.
       - name: Ping IndexNow

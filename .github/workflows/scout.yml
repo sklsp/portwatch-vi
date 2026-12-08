@@ -25,8 +25,9 @@ jobs:
         with:
           node-version: 22
 
+      # Exact versions from package-lock.json, and no install scripts: this job holds a push token and the API keys.
       - name: Install
-        run: npm install --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Scout GitHub, Reddit, Hacker News and X
         run: node scripts/scout.mjs
